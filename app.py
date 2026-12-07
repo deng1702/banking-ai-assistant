@@ -10,7 +10,7 @@ st.title("🏦 Banking AI Assistant")
 st.caption("Your intelligent banking request assistant")
 
 if "assistant" not in st.session_state:
-st.session_state.assistant = BankAssistant()
+    st.session_state.assistant = BankAssistant()
 
 if "messages" not in st.session_state:
 st.session_state.messages = []
