@@ -1,74 +1,70 @@
 import streamlit as st
 from src.assistant import BankAssistant, INTENTS
 
-st.set_page_config(page_title="Banking AI Assistant", page_icon="🏦", layout="wide")
+st.set_page_config(
+page_title="Banking AI Assistant",
+page_icon="🏦"
+)
 
-@st.cache_resource
-def load_assistant():
-    return BankAssistant()
+st.title("🏦 Banking AI Assistant")
+st.caption("Your intelligent banking request assistant")
 
-assistant = load_assistant()
-
-st.title("🏦 Banking Intent Assistant")
-st.caption("Демонстрационный AI-ассистент для распознавания банковских запросов")
-
-with st.sidebar:
-    st.header("Настройки")
-    model = st.selectbox("Модель", ["TF-IDF + Logistic Regression", "Rule-based"])
-    threshold = st.slider("Порог уверенности", 0.10, 0.95, 0.45, 0.05)
-    st.divider()
-    st.markdown("**Поддерживаемые категории**")
-    st.caption(f"{len(INTENTS)} банковских намерений")
+if "assistant" not in st.session_state:
+st.session_state.assistant = BankAssistant()
 
 if "messages" not in st.session_state:
+st.session_state.messages = []
+
+with st.sidebar:
+st.header("About")
+st.write("An educational AI banking assistant.")
+st.write(f"Supported categories: {len(INTENTS)}")
+
+st.warning(
+    "Never enter real account numbers, passwords, "
+    "PINs or card details."
+)
+
+if st.button("Clear Chat"):
     st.session_state.messages = []
-
-col1, col2 = st.columns([3, 1])
-with col1:
-    st.subheader("Чат")
-with col2:
-    if st.button("Очистить чат", use_container_width=True):
-        st.session_state.messages = []
-        st.rerun()
-
-for msg in st.session_state.messages:
-    with st.chat_message(msg["role"]):
-        st.markdown(msg["content"])
-        if msg.get("details"):
-            with st.expander("Детали классификации"):
-                st.write(msg["details"])
-
-prompt = st.chat_input("Например: I lost my debit card")
-if prompt:
-    st.session_state.messages.append({"role": "user", "content": prompt})
-    result = assistant.predict(prompt, model=model, threshold=threshold)
-    answer = result["response"]
-    details = {
-        "Распознанное намерение": result["intent"],
-        "Уверенность": f'{result["confidence"]:.1%}',
-        "Модель": model,
-        "Статус": result["status"],
-    }
-    st.session_state.messages.append({
-        "role": "assistant",
-        "content": answer,
-        "details": details,
-    })
     st.rerun()
+st.subheader("Chat")
 
-with st.expander("Примеры запросов"):
-    st.write(
-        "- I lost my debit card\n"
-        "- What is my account balance?\n"
-        "- I want to dispute a transaction\n"
-        "- How do I reset my PIN?\n"
-        "- I need to transfer money\n"
-        "- What are your branch opening hours?"
+for message in st.session_state.messages:
+with st.chat_message(message["role"]):
+st.write(message["content"])
+if message.get("details"):
+st.caption(message["details"])
+
+prompt = st.chat_input("Type your banking question...")
+
+if prompt:
+st.session_state.messages.append({
+"role": "user",
+"content": prompt
+})
+
+result = st.session_state.assistant.reply(prompt)
+
+st.session_state.messages.append({
+    "role": "assistant",
+    "content": result["response"],
+    "details": (
+        f"Intent: {result['intent']} | "
+        f"Confidence: {result['confidence']:.0%}"
     )
+})
 
-st.divider()
-st.caption(
-    "Важно: это учебный прототип. Он не подключён к банковским счетам, "
-    "не выполняет переводы и не должен использоваться для обработки реальных "
-    "персональных или платёжных данных."
+st.rerun()
+with st.expander("Example Queries"):
+st.write("What is my account balance?")
+st.write("I lost my debit card.")
+st.write("I need to transfer money.")
+st.write("I forgot my PIN.")
+st.write("Where is my bank statement?")
+
+st.info(
+"Important: This is an educational prototype. "
+"It is not connected to real bank accounts and "
+"cannot perform payments or transfers."
 )
