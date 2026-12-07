@@ -1,29 +1,21 @@
 import streamlit as st
 from src.assistant import BankAssistant, INTENTS
 
-st.set_page_config(
-page_title="Banking AI Assistant",
-page_icon="🏦"
-)
-
+st.set_page_config(page_title="Banking AI Assistant", page_icon="🏦")
 st.title("🏦 Banking AI Assistant")
-st.caption("Your intelligent banking request assistant")
+st.caption("A demo assistant for understanding common banking requests.")
 
 if "assistant" not in st.session_state:
-    st.session_state.assistant = BankAssistant()
+st.session_state.assistant = BankAssistant()
 
 if "messages" not in st.session_state:
 st.session_state.messages = []
 
 with st.sidebar:
 st.header("About")
-st.write("An educational AI banking assistant.")
+st.write("An educational assistant that recognizes common banking requests.")
 st.write(f"Supported categories: {len(INTENTS)}")
-
-st.warning(
-    "Never enter real account numbers, passwords, "
-    "PINs or card details."
-)
+st.warning("Do not enter real account numbers, passwords, PINs, card details, or other sensitive information.")
 
 if st.button("Clear Chat"):
     st.session_state.messages = []
