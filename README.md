@@ -1,29 +1,29 @@
-# Banking Intent Assistant — Replit demo
+# Banking Intent Assistant — Replit Demo
 
-Простой демонстрационный веб-проект на Streamlit. Он классифицирует короткие банковские запросы по 30 категориям и показывает ответ, уверенность и выбранную модель.
+A simple demonstration web application built with Streamlit. It classifies short banking requests into 30 categories and displays the detected intent, confidence score, and selected model.
 
-## Самый быстрый запуск в Replit
+## Quick Start on Replit
 
-1. Откройте https://replit.com/ и войдите в аккаунт.
-2. Создайте новый Repl типа **Python**.
-3. Загрузите содержимое ZIP-архива (или распакуйте архив и загрузите файлы с сохранением структуры).
-4. Replit должен установить зависимости из `requirements.txt`. Если этого не произошло, откройте Shell и выполните:
+1. Visit https://replit.com/ and sign in.
+2. Create a new Repl using the **Python** template.
+3. Upload the contents of this ZIP archive (or extract the archive and upload the files while preserving the folder structure).
+4. Replit should install the dependencies from `requirements.txt`. If it does not, open the Shell and run:
    ```bash
    pip install -r requirements.txt
    ```
-5. Нажмите **Run**. Приложение откроется в окне Webview.
+5. Click **Run**. The application will open in the Webview.
 
-## Что внутри
+## Project Structure
 
-- `app.py` — интерфейс чата Streamlit.
-- `src/assistant.py` — демонстрационный классификатор TF-IDF + Logistic Regression и rule-based классификатор.
-- `requirements.txt` — зависимости.
-- `.replit` — команда запуска.
+- `app.py` — Streamlit chat interface.
+- `src/assistant.py` — demonstration TF-IDF + Logistic Regression classifier and rule-based classifier.
+- `requirements.txt` — project dependencies.
+- `.replit` — application launch command.
 
-## Как подключить ваш исследовательский код
+## Integrating Your Research Code
 
-Этот архив — запускаемый стартовый проект, а не точная упаковка всех исходных модулей из вашего сообщения. Чтобы встроить ваши `data.py`, `rules.py`, `classical.py`, `neural.py`, `transformer.py`, `metrics.py`, `stats.py`, `mcdm.py`, `human_eval.py` и `run_experiments.py`, перенесите их в проект и замените демонстрационную логику в `src/assistant.py` вызовами ваших обученных моделей.
+This archive is a runnable starter project, not an exact packaging of all source modules mentioned in your message. To integrate your `data.py`, `rules.py`, `classical.py`, `neural.py`, `transformer.py`, `metrics.py`, `stats.py`, `mcdm.py`, `human_eval.py`, and `run_experiments.py` modules, add them to the project and replace the demonstration logic in `src/assistant.py` with calls to your trained models.
 
-## Важно
+## Important Notice
 
-Это учебный прототип. Встроенные примеры искусственные и предназначены только для демонстрации интерфейса. Приложение не подключается к банковским системам, не видит счета и не выполняет платежи. Не вводите реальные номера карт, пароли, PIN, IBAN или персональные данные. Перед любым реальным использованием необходимы проверка качества, безопасность, защита данных и интеграция через официальные банковские API.
+This is an educational prototype. The built-in examples are synthetic and are intended only to demonstrate the interface. The application is not connected to banking systems, cannot access accounts, and cannot make payments. Do not enter real card numbers, passwords, PINs, IBANs, or personal data. Before any real-world use, proper quality evaluation, security controls, data protection, and integration through official banking APIs would be required.
