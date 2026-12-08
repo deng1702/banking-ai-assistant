@@ -64,6 +64,7 @@ with st.expander("Example queries"):
         "- How do I reset my PIN?\n"
         "- I need to transfer money\n"
         "- What are your branch opening hours?"
+        "- Money withdrawal\n"
     )
 
 st.divider()
