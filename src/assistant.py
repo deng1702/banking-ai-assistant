@@ -217,5 +217,5 @@ class BankAssistant:
             "intent": intent,
             "confidence": confidence,
             "status": "classified",
-            "response": RESPONSES.get(intent, "Пожалуйста, обратитесь в банк через официальный канал."),
+            "response": RESPONSES.get(intent, "Please, contact the bank through official channels."),
         }
