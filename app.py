@@ -38,7 +38,7 @@ for msg in st.session_state.messages:
             with st.expander("Classification details"):
                 st.write(msg["details"])
 
-prompt = st.chat_input("For example: I lost my debit card")
+prompt = st.chat_input("For example: What is my account balance")
 if prompt:
     st.session_state.messages.append({"role": "user", "content": prompt})
     result = assistant.predict(prompt, model=model, threshold=threshold)
