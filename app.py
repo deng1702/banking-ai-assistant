@@ -17,7 +17,7 @@ with st.sidebar:
     model = st.selectbox("Model", ["TF-IDF + Logistic Regression", "Rule-based"])
     threshold = st.slider("Confidence threshold", 0.10, 0.95, 0.45, 0.05)
     st.divider()
-    st.markdown("**Поддерживаемые категории**")
+    st.markdown("**Supported categories**")
     st.caption(f"{len(INTENTS)} banking intents")
 
 if "messages" not in st.session_state:
@@ -38,7 +38,7 @@ for msg in st.session_state.messages:
             with st.expander("Classification details"):
                 st.write(msg["details"])
 
-prompt = st.chat_input("Например: I lost my debit card")
+prompt = st.chat_input("For example: I lost my debit card")
 if prompt:
     st.session_state.messages.append({"role": "user", "content": prompt})
     result = assistant.predict(prompt, model=model, threshold=threshold)
